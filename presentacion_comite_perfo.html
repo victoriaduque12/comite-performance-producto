@@ -955,10 +955,11 @@ function renderPostal(){
     {label:'% Efect / Entregable',data:d.efectEntregable,borderColor:'#F6A945',tension:.3,datalabels:{align:'top',offset:6,formatter:v=>v.toFixed(1).replace('.',',')+'%'}}
   ]},options:{responsive:true,plugins:{legend:{position:'bottom'}},scales:{y:{min:40,max:100,ticks:{callback:v=>fd(v)+'%'}}}}});
 
-  (()=>{const x=d.noEntSinVisita,pct=(n,i)=>fd((100*n/d.piezasImpuestas[i]).toFixed(1))+'%',num=v=>v.toLocaleString('es-AR');
+  (()=>{const x=d.noEntSinVisita,num=v=>v.toLocaleString('es-AR'),pct=(n,i)=>{const r=100*n/d.piezasImpuestas[i];return r>0&&r<0.1?'<0,1%':fd(r.toFixed(1))+'%'},
+      lab=(v,c)=>v<1200?num(v)+' · '+pct(v,c.dataIndex):[num(v),pct(v,c.dataIndex)];
     mkChart('postal-noent-sinvisita',{type:'bar',data:{labels:d.meses,datasets:[
-      {label:'No entregable',data:x.noEntregable,backgroundColor:'#056571',borderRadius:4,datalabels:{anchor:c=>c.dataset.data[c.dataIndex]<1200?'end':'center',align:c=>c.dataset.data[c.dataIndex]<1200?'top':'center',offset:2,color:c=>c.dataset.data[c.dataIndex]<1200?'#056571':'#fff',formatter:(v,c)=>[num(v),pct(v,c.dataIndex)]}},
-      {label:'Sin visita (backlog)',data:x.sinVisita,backgroundColor:'#F6A945',borderRadius:4,datalabels:{anchor:c=>c.dataset.data[c.dataIndex]<1000?'end':'center',align:c=>c.dataset.data[c.dataIndex]<1000?'top':'center',offset:2,color:'#3b2a05',display:c=>c.dataset.data[c.dataIndex]>=250,formatter:(v,c)=>[num(v),pct(v,c.dataIndex)]}}
+      {label:'No entregable',data:x.noEntregable,backgroundColor:'#056571',borderRadius:4,datalabels:{anchor:'center',align:'center',color:'#fff',formatter:lab}},
+      {label:'Sin visita (backlog)',data:x.sinVisita,backgroundColor:'#F6A945',borderRadius:4,datalabels:{anchor:c=>c.dataset.data[c.dataIndex]<1200?'end':'center',align:c=>c.dataset.data[c.dataIndex]<1200?'top':'center',offset:2,color:'#7a4a00',font:{weight:'700'},display:c=>c.dataset.data[c.dataIndex]>0,formatter:lab}}
     ]},options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:14}},plugins:{legend:{position:'bottom'}},scales:{x:{stacked:true},y:{stacked:true,ticks:{callback:v=>num(v)}}}}});})();
 
   mkChart('postal-motivos',{type:'bar',data:{labels:d.motivos.labels,datasets:[
