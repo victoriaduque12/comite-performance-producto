@@ -939,15 +939,7 @@ function renderPostal(){
     <div class="section-title">📱 MVP Teléfono en POD</div>
     <div class="section-sub">Funcionalidad de teléfono en POD en 5 APs: desde el 8/08 Renovaciones Amex, Alta Crédito Amex c/acuse y Renovaciones Mastercard; desde el 13/08 TC Master PP; y desde el 1/10 TC Visa Alta — efectividad Julio → Octubre sobre esos mismos APs</div>
     <div class="chart-box"><h3>% Efectividad</h3><div class="note">Julio → Noviembre · 5 APs con la funcionalidad</div><canvas id="postal-fonopod-efect"></canvas></div>
-
-    <div class="section-sub" style="margin-top:14px;font-size:16px;font-weight:700;color:var(--navy)">Efecto del contacto con el destinatario</div>
-    <div class="two-col">
-      <div class="chart-box"><h3>Efectividad: contactadas vs. no contactadas</h3><div class="note">Piezas contactadas por el transportista (WhatsApp y/o teléfono) · 1ª visita: septiembre, octubre y noviembre (1/11 → 1/12)</div><canvas id="postal-fonopod-contacto"></canvas></div>
-      <div style="display:flex;flex-direction:column;gap:12px;justify-content:center">
-        ${d.fonoPod.contacto.meses.map((mes,i)=>{const c=d.fonoPod.contacto,df=(c.diferencia?c.diferencia[i]:c.efectContactadas[i]-c.efectNoContactadas[i]),pos=df>=0;return `<div class="kcard" style="border-top-color:${pos?'#4D7200':'#F6A945'}"><div class="lbl">${mes} · contacto vs. sin contacto</div><div class="val" style="color:${pos?'#4D7200':'#C77A0A'}">${pos?'+':'-'}${fd(Math.abs(df).toFixed(1))} pp</div><div class="sub">${fd(c.efectContactadas[i].toFixed(1))}% con contacto vs. ${fd(c.efectNoContactadas[i].toFixed(1))}% sin contacto</div></div>`}).join('')}
-      </div>
-    </div>
-    <div class="note-box-info">Las piezas contactadas por el transportista tuvieron mayor efectividad que las no contactadas en septiembre y octubre, pero <b>en noviembre se invierte: 69,2% contra 87,1% (-17,9 pp)</b>. El contacto alcanza al <b>8,4% de las piezas en septiembre, al 10,7% en octubre y al 20,4% en noviembre</b>. Se reforzó con los transportistas el uso de la funcionalidad.</div>`;
+`;
 
   mkChart('postal-piezas',{type:'bar',data:{labels:d.meses,datasets:[
     {label:'Piezas impuestas',data:d.piezasImpuestas,backgroundColor:'#056571',borderRadius:4,datalabels:{formatter:v=>v.toLocaleString('es-AR')}},
@@ -979,10 +971,6 @@ function renderPostal(){
     {data:d.fonoPod.efectividad5,borderColor:'#8FBF4C',backgroundColor:'rgba(143,191,76,.12)',fill:true,tension:.3,datalabels:{formatter:v=>fd(v.toFixed(1))+'%',color:'#4D7200',font:{weight:'700',family:"'Montserrat',sans-serif"}}}
   ]},options:{responsive:true,plugins:{legend:{display:false}},scales:{x:{offset:true},y:{min:70,max:90,ticks:{callback:v=>fd(v)+'%'}}}}});
 
-  mkChart('postal-fonopod-contacto',{type:'bar',data:{labels:d.fonoPod.contacto.meses,datasets:[
-    {label:'Contactadas',data:d.fonoPod.contacto.efectContactadas,backgroundColor:'#0099A8',borderRadius:4,datalabels:{formatter:v=>v.toFixed(1).replace('.',',')+'%'}},
-    {label:'No contactadas',data:d.fonoPod.contacto.efectNoContactadas,backgroundColor:'#8a97a0',borderRadius:4,datalabels:{formatter:v=>v.toFixed(1).replace('.',',')+'%'}}
-  ]},options:{responsive:true,plugins:{legend:{position:'bottom'}},scales:{y:{min:60,max:100,ticks:{callback:v=>fd(v)+'%'}}}}});
 
 }
 </script>
