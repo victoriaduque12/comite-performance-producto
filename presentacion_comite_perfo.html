@@ -612,10 +612,9 @@ function renderRash(){
     </div>
 
     <div class="section-title" style="margin-top:22px">ACTIVACIÓN POR TIPO DE CLIENTE</div>
-    <div class="cards-row" style="grid-template-columns:repeat(3,1fr)">
+    <div class="cards-row" style="grid-template-columns:repeat(2,1fr)">
       <div class="kcard" style="border-top-color:var(--orange)"><div class="lbl">B2B (empresas) con envíos</div><div class="val" style="color:var(--orange)">${fd(Math.round(as.b2bActivos/as.b2bTotal*1000)/10)}%</div><div class="sub">${as.b2bActivos} de ${as.b2bTotal} clientes B2B activos realizaron al menos un envío</div></div>
       <div class="kcard" style="border-top-color:var(--teal)"><div class="lbl">B2C (personas) con envíos</div><div class="val" style="color:var(--teal)">${fd(Math.round(as.b2cActivos/as.b2cTotal*1000)/10)}%</div><div class="sub">${as.b2cActivos} de ${as.b2cTotal} clientes B2C activos realizaron al menos un envío</div></div>
-      <div class="kcard" style="border-top-color:#4D7200"><div class="lbl">Participación de B2B en los envíos</div><div class="val" style="color:#4D7200">${fd(Math.round(as.enviosB2b/as.enviosTotal*1000)/10)}%</div><div class="sub">${as.enviosB2b.toLocaleString('es-AR')} de ${as.enviosTotal.toLocaleString('es-AR')} envíos acumulados de los usuarios activos</div></div>
     </div>
     <div class="note-box-info" style="margin-top:8px">Los clientes <b>B2B activan más del doble que los B2C</b> (${fd(Math.round(as.b2bActivos/as.b2bTotal*1000)/10)}% vs. ${fd(Math.round(as.b2cActivos/as.b2cTotal*1000)/10)}%) y concentran el <b>${fd(Math.round(as.enviosB2b/as.enviosTotal*100))}% de los envíos</b>.</div>`;
   paintMargenChart('rash',rows,{negRed:true});
