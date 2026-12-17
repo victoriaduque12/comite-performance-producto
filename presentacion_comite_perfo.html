@@ -482,7 +482,22 @@ function renderCDD(){
       </div>
     </div>
     ${buildMargenChart('cdd','Enero → Octubre 2026')}
-    <div class="note-box-info">Tras la volatilidad del primer cuatrimestre, el servicio sostuvo <b>margen positivo entre mayo y julio</b> (25,2%, 36,7% y 22,4%). En <b>agosto y septiembre el margen fue negativo (-9,4% y -11,3%)</b>: en septiembre la venta se recupera a $21,7M (+9,7%) pero el costo sube a $24,1M (+11,6%). En <b>octubre la venta crece a $25,1M</b> (+15,8%), pero el costo sube a $31,7M (+31,3%) y el <b>margen negativo se profundiza a -26,2%</b>.</div>
+    <div class="chart-box" style="border-left:4px solid var(--orange)">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h3>Rentabilidad CDD · Resumen ejecutivo</h3><span style="background:#FFF1DC;color:#B87A00;font-size:11px;font-weight:700;padding:3px 10px;border-radius:12px">Análisis en curso</span></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px;font-size:12.5px;line-height:1.5;color:#33474d">
+        <div><div style="font-weight:700;color:var(--navy);margin-bottom:6px">Qué vemos</div><ul style="padding-left:16px">
+          <li style="margin-bottom:5px">De julio a agosto el <b>volumen facturado cayó 47%</b> y el <b>costo total subió 4%</b>: el costo unitario casi se duplicó y el margen pasó de <b>+22,4% a -9,4%</b>. En octubre se profundiza (<b>-26,2%</b>).</li>
+          <li style="margin-bottom:5px">Focos a validar: costos de distribución altos en <b>Banco Chubut</b> (recorridos exclusivos con pocas piezas), <b>diferencias de costeo entre sucursales</b> y costos distintos al de calle (<b>~49% de la venta</b>), cuya composición hay que entender.</li>
+        </ul></div>
+        <div><div style="font-weight:700;color:var(--navy);margin-bottom:6px">Cómo lo analizamos</div><ul style="padding-left:16px">
+          <li style="margin-bottom:5px">Tres líneas en curso: <b>operación real</b> (recorridos de diciembre en AMBA), <b>modelo de costeo</b> y <b>modelo de cotización</b>.</li>
+        </ul></div>
+        <div><div style="font-weight:700;color:var(--navy);margin-bottom:6px">Próximos pasos</div><ul style="padding-left:16px">
+          <li style="margin-bottom:5px">Mesa de trabajo entre <b>Control de Gestión, Última Milla y Producto</b> para validar desvíos y causa raíz, y revisar criterios de costeo y bases de cotización.</li>
+        </ul></div>
+      </div>
+      <div style="margin-top:8px;padding-top:10px;border-top:1px solid #eef2f3;font-size:12.5px;color:#33474d"><b>Objetivo:</b> separar cuánto del desvío responde a la ejecución operativa, a los criterios de imputación o a los supuestos de cotización. <b>La recuperación del margen corresponde a Última Milla y Control de Gestión, con acompañamiento de Producto.</b></div>
+    </div>
     <div class="two-col">
       <div class="chart-box"><h3>Evolución de Volumen</h3><div class="note">Volumen facturado · unidades por mes</div><canvas id="cdd-vol"></canvas><div id="cdd-vol-var"></div></div>
       <div class="chart-box"><h3>Volumen por Cliente — % mensual</h3><div class="note">Enero → Octubre 2026</div><canvas id="cdd-vol-cliente"></canvas></div>
