@@ -513,10 +513,6 @@ function renderCDD(){
       <canvas id="cdd-sla-share-provincia" style="max-height:380px"></canvas>
     </div>
     <div class="note-box-info">En <b>diciembre (parcial) el SLA total es 82,4%</b>, y <b>no llega al target de 95% en ninguno de los 15 meses medidos</b>. Las tres provincias que concentran el 97% del volumen están por debajo del target: <b>Capital Federal 83,7%</b> (51% del volumen), <b>Chubut 81,0%</b> (28%) y <b>Buenos Aires 85,1%</b> (17%). Capital Federal y Buenos Aires ya estaban por debajo en noviembre.</div>
-
-    <div class="section-title">🛠️ Indicadores de plataforma</div>
-    <div class="section-sub">KPIs de estabilidad técnica</div>
-    <div class="note-box-green">En octubre se reportaron 2 incidentes, ambos bloqueantes y resueltos el mismo día: el <b>AP de Medicus no replicaba en SAP</b> (error en la configuración) y <b>6 cartas no estuvieron disponibles para imprimir</b> por un inconveniente de comunicación entre SAP y CDD. En noviembre no se reportaron incidentes.</div>
 `;
   paintFacVolCharts('cdd',rows.concat([{mes:'NOVIEMBRE',anio:2026,venta:null,volumen:1391},{mes:'DICIEMBRE',anio:2026,venta:null,volumen:1155}]));
   mkChart('cdd-vol-cliente',{type:'bar',data:{
