@@ -483,6 +483,7 @@ function renderCDD(){
       </div>
     </div>
     ${buildMargenChart('cdd','Enero → Octubre 2026')}
+    <div class="chart-box"><h3>Costo y Venta Unitaria</h3><div class="note">Por pieza facturada · Enero → Octubre 2026</div><div style="position:relative;height:340px"><canvas id="cdd-unitario" style="max-height:none"></canvas></div></div>
     <div class="chart-box" style="border-left:4px solid var(--orange)">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h3>Rentabilidad CDD · Resumen ejecutivo</h3><span style="background:#FFF1DC;color:#B87A00;font-size:11px;font-weight:700;padding:3px 10px;border-radius:12px">Análisis en curso</span></div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px;font-size:12.5px;line-height:1.5;color:#33474d">
@@ -507,7 +508,6 @@ function renderCDD(){
     <div class="section-title">⚙️ Indicadores operativos</div>
     <div class="section-sub">SLA, Efectividad y motivos de no entrega</div>
     ${buildSlaEfecCharts('cdd','Enero → Diciembre 2026 (diciembre parcial)',true)}
-    <div class="note-box-info">En <b>noviembre la efectividad sube a 34,2%</b>, con <b>26,5% en primera vuelta</b>: son los <b>valores más altos registrados</b> desde que se mide el servicio (octubre 2025).</div>
     <div class="section-sub" style="font-weight:600;color:var(--navy);margin-top:10px">SLA por Provincia | Diciembre 2026 (parcial)</div>
     <div class="chart-box"><h3>SLA y Share de Volumen por Provincia</h3><div class="note">Ordenado por Share de Volumen de mayor a menor · línea punteada = Target SLA 95% · No se muestran las provincias sin SLA calculado ni las de SLA 100% y 0,1% de share</div>
       <canvas id="cdd-sla-share-provincia" style="max-height:380px"></canvas>
@@ -527,6 +527,17 @@ function renderCDD(){
     ]
   },options:{responsive:true,plugins:{legend:{position:'bottom'}},scales:{x:{stacked:true},y:{stacked:true,max:100,ticks:{callback:v=>fd(v)+'%'}}}}});
   paintMargenChart('cdd',rows,{negRed:true});
+  {
+    const rU=rows.filter(r=>r.costo!=null&&r.volumen);
+    const uLabels=rU.map(r=>MS[MO.indexOf(r.mes)]+" '"+String(r.anio).slice(-2));
+    const uCosto=rU.map(r=>Math.round(r.costo/r.volumen)), uVenta=rU.map(r=>Math.round(r.venta/r.volumen));
+    const fmtU=v=>'$'+Math.round(v).toLocaleString('es-AR');
+    const lblU=(color,own,other)=>({clip:false,color,formatter:fmtU,backgroundColor:'rgba(255,255,255,.92)',borderRadius:3,padding:{top:2,bottom:1,left:4,right:4},align:c=>(own[c.dataIndex]>=other[c.dataIndex]?'top':'bottom'),offset:6});
+    mkChart('cdd-unitario',{type:'line',data:{labels:uLabels,datasets:[
+      {label:'Costo unitario',data:uCosto,borderColor:'#F6A945',backgroundColor:'#F6A945',borderWidth:2.5,tension:.3,pointRadius:4,datalabels:lblU('#B87A00',uCosto,uVenta)},
+      {label:'Venta unitaria',data:uVenta,borderColor:'#0099A8',backgroundColor:'#0099A8',borderWidth:2.5,tension:.3,pointRadius:4,datalabels:lblU('#056571',uVenta,uCosto)}
+    ]},options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:14,bottom:6}},plugins:{legend:{position:'bottom'}},scales:{x:{offset:true},y:{min:0,ticks:{callback:v=>fmtU(v)}}}}});
+  }
   const labels=sla.map(([m,y])=>MS[MO.indexOf(m)]+" '"+String(y).slice(-2));
   paintSlaEfecCharts('cdd',sla,true,true);
   const provOrdenadas=DATA.cddSlaProvincia.slice().sort((a,b)=>b.share-a.share);
