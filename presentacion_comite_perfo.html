@@ -512,7 +512,7 @@ function renderCDD(){
     <div class="chart-box"><h3>SLA y Share de Volumen por Provincia</h3><div class="note">Ordenado por Share de Volumen de mayor a menor · línea punteada = Target SLA 95% · No se muestran las provincias sin SLA calculado ni las de SLA 100% y 0,1% de share</div>
       <canvas id="cdd-sla-share-provincia" style="max-height:380px"></canvas>
     </div>
-    <div class="note-box-info">En <b>diciembre (parcial) el SLA total es 82,4%</b>, y <b>no llega al target de 95% en ninguno de los 15 meses medidos</b>. Las tres provincias que concentran el 97% del volumen están por debajo del target: <b>Capital Federal 83,7%</b> (51% del volumen), <b>Chubut 81,0%</b> (28%) y <b>Buenos Aires 85,1%</b> (17%). Capital Federal y Buenos Aires ya estaban por debajo en noviembre.</div>
+    <div class="note-box-info">En <b>diciembre (parcial) el SLA total es 82,4%</b>, y <b>no llega al target de 95%</b>. Las tres provincias que concentran el 97% del volumen están por debajo del target: <b>Capital Federal 83,7%</b> (51% del volumen), <b>Chubut 81,0%</b> (28%) y <b>Buenos Aires 85,1%</b> (17%). Capital Federal y Buenos Aires ya estaban por debajo en noviembre.</div>
 `;
   paintFacVolCharts('cdd',rows.concat([{mes:'NOVIEMBRE',anio:2026,venta:null,volumen:1391},{mes:'DICIEMBRE',anio:2026,venta:null,volumen:1155}]));
   mkChart('cdd-vol-cliente',{type:'bar',data:{
@@ -533,10 +533,11 @@ function renderCDD(){
     const uCosto=rU.map(r=>Math.round(r.costo/r.volumen)), uVenta=rU.map(r=>Math.round(r.venta/r.volumen));
     const fmtU=v=>'$'+Math.round(v).toLocaleString('es-AR');
     const lblU=(color,own,other)=>({clip:false,color,formatter:fmtU,backgroundColor:'rgba(255,255,255,.92)',borderRadius:3,padding:{top:2,bottom:1,left:4,right:4},align:c=>(own[c.dataIndex]>=other[c.dataIndex]?'top':'bottom'),offset:6});
-    mkChart('cdd-unitario',{type:'line',data:{labels:uLabels,datasets:[
-      {label:'Costo unitario',data:uCosto,borderColor:'#F6A945',backgroundColor:'#F6A945',borderWidth:2.5,tension:.3,pointRadius:4,datalabels:lblU('#B87A00',uCosto,uVenta)},
-      {label:'Venta unitaria',data:uVenta,borderColor:'#0099A8',backgroundColor:'#0099A8',borderWidth:2.5,tension:.3,pointRadius:4,datalabels:lblU('#056571',uVenta,uCosto)}
-    ]},options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:14,bottom:6}},plugins:{legend:{position:'bottom'}},scales:{x:{offset:true},y:{min:0,ticks:{callback:v=>fmtU(v)}}}}});
+    const lblB=(color)=>({color,anchor:'end',align:'end',offset:2,clip:false,formatter:fmtU,font:{size:10,weight:'700',family:"'Montserrat',sans-serif"}});
+    mkChart('cdd-unitario',{type:'bar',data:{labels:uLabels,datasets:[
+      {label:'Costo unitario',data:uCosto,backgroundColor:'#c9d3d6',borderRadius:4,datalabels:lblB('#4a5b61')},
+      {label:'Venta unitaria',data:uVenta,backgroundColor:'#056571',borderRadius:4,datalabels:lblB('#056571')}
+    ]},options:{responsive:true,maintainAspectRatio:false,layout:{padding:{top:18,bottom:6}},plugins:{legend:{position:'bottom'}},scales:{y:{min:0,ticks:{callback:v=>fmtU(v)}}}}});
   }
   const labels=sla.map(([m,y])=>MS[MO.indexOf(m)]+" '"+String(y).slice(-2));
   paintSlaEfecCharts('cdd',sla,true,true);
