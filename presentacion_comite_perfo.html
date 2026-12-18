@@ -65,6 +65,9 @@ body{font-family:'Montserrat',sans-serif;background:var(--surface);color:var(--b
 .kcard-sec{background:#f7f9fa;border:1px solid #e4eaec;border-radius:8px;padding:10px 14px;text-align:center;}
 .val-sec{font-family:'Montserrat',sans-serif;font-size:18px;font-weight:700;color:var(--gray);}
 .lbl-sec{font-size:10.5px;color:var(--gray);margin-top:2px;}
+.subnav{display:flex;gap:8px;margin:0 0 14px}
+.subnav-btn{padding:6px 16px;border-radius:16px;border:1px solid #b9d6da;background:#fff;color:#056571;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.subnav-btn.on{background:#056571;border-color:#056571;color:#fff}
 .info-box{background:#EAF6F2;border:1px solid #b9e0d3;border-radius:8px;padding:10px 14px;font-size:12px;color:#1b5e42;margin-bottom:16px;}
 /* Portada / roadmap */
 .roadmap-title{background:var(--teal2);color:#fff;padding:20px 24px;font-family:'Montserrat',sans-serif;font-size:24px;font-weight:700;}
@@ -96,7 +99,6 @@ body{font-family:'Montserrat',sans-serif;background:var(--surface);color:var(--b
   <div class="tab-btn" data-tab="cdd" onclick="switchTab('cdd',this)">Carta Documento Digital</div>
   <div class="tab-btn" data-tab="rash" onclick="switchTab('rash',this)">Rash</div>
   <div class="tab-btn" data-tab="servicecenter" onclick="switchTab('servicecenter',this)">Service Center MELI</div>
-  <div class="tab-btn" data-tab="xpt" onclick="switchTab('xpt',this)">XPT MELI</div>
   <div class="tab-btn" data-tab="postal" onclick="switchTab('postal',this)">Postal a Paquetería</div>
   <div class="tab-btn" data-tab="consumo" onclick="switchTab('consumo',this)">Consumo Masivo</div>
   <div class="tab-btn" data-tab="courier" onclick="switchTab('courier',this)">Courier (MELI CC)</div>
@@ -384,7 +386,6 @@ function switchTab(tab,el){
   if(tab==='cdd') renderCDD();
   else if(tab==='rash') renderRash();
   else if(tab==='servicecenter') renderServiceCenter();
-  else if(tab==='xpt') renderXPT();
   else if(tab==='consumo') renderConsumo();
   else if(tab==='courier') renderCourier();
   else if(tab==='postal') renderPostal();
@@ -798,6 +799,14 @@ async function renderFlotaAmbaBlock(){
 }
 
 // ── SERVICE CENTER MELI ──
+function scSubnav(active){
+  return `<div class="subnav"><button class="subnav-btn${active==='ruedas'?' on':''}" onclick="switchSC('ruedas')">Ruedas</button><button class="subnav-btn${active==='xpt'?' on':''}" onclick="switchSC('xpt')">XPT</button></div>`;
+}
+function switchSC(which){
+  document.getElementById('panel-servicecenter').classList.toggle('on',which==='ruedas');
+  document.getElementById('panel-xpt').classList.toggle('on',which==='xpt');
+  if(which==='xpt') renderXPT(); else renderServiceCenter();
+}
 function renderXPT(){
   const x=DATA.xpt, q=x.quincenas, T=x.total;
   const L=q.map(r=>r.label);
@@ -807,6 +816,7 @@ function renderXPT(){
   const tot=(color)=>({label:'Total',type:'line',data:null,showLine:false,pointRadius:0,pointHoverRadius:0,borderWidth:0,order:0,datalabels:{anchor:'end',align:'end',color:color,font:{weight:'bold',size:11},formatter:null}});
   const pc=document.getElementById('panel-xpt');
   pc.innerHTML=`
+    ${scSubnav('xpt')}
     <div class="eyebrow">Última Milla</div>
     <div class="bigtitle">XPT MELI</div>
     <div class="subdate">Carga y descarga de paquetes para MELI en San Francisco y Azul, cobrado por paquete · AP 40045177 · servicio desde el 15/10/2026 · pendiente de SAP al 30/11/2026, todavía sin facturar</div>
@@ -869,6 +879,7 @@ function renderServiceCenter(){
     </div>`;
   };
   pc.innerHTML=`
+    ${scSubnav('ruedas')}
     <div class="eyebrow">Última Milla</div>
     <div class="bigtitle">Service Center MELI (Ruedas)</div>
     <div class="subdate">Rutas de reparto de paquetes MELI desde Service Centers · datos por quincena, análisis total (sin apertura por site) · período del 1/10 al 15/12/2026 · primer día operado: 30/09/2026</div>
